@@ -17,6 +17,8 @@ spec:
     runAsUser: 65532
     runAsGroup: 65532
     runAsNonRoot: true
+    seccompProfile:
+      type: RuntimeDefault
   containers:
     - name: login
       image: ghcr.io/nasa9084/kkids-sync-reconciler:0.1.19
@@ -33,6 +35,8 @@ spec:
           memory: 1Gi
       securityContext:
         allowPrivilegeEscalation: false
+        capabilities:
+          drop: ["ALL"]
       volumeMounts:
         - name: data
           mountPath: /data
