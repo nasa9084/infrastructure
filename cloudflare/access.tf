@@ -30,18 +30,6 @@ resource "cloudflare_zero_trust_access_policy" "email" {
   ]
 }
 
-// Service token used by Claude Code / Desktop (claude-mcp-proxmox, created in
-// the dashboard; the secret is kept outside Terraform).
-resource "cloudflare_zero_trust_access_policy" "mcp_proxmox" {
-  account_id = cloudflare_zone.web_apps_tech.account.id
-
-  name     = "mcp-proxmox"
-  decision = "non_identity"
-  include = [
-    { service_token = { token_id = "46ced6b4-446a-4228-bdd0-5265079ffab2" } },
-  ]
-}
-
 // //////////////////////////////
 // MCP upstream servers
 // //////////////////////////////
@@ -78,9 +66,9 @@ resource "cloudflare_zero_trust_access_application" "mcp_proxmox" {
     { type = "public", uri = "mcp-proxmox.web-apps.tech" },
   ]
 
+  // Reached only through the portal, like the other MCP servers.
   policies = [
-    { id = cloudflare_zero_trust_access_policy.mcp_proxmox.id, precedence = 1 },
-    { id = cloudflare_zero_trust_access_policy.mcp_portal_upstream.id, precedence = 2 },
+    { id = cloudflare_zero_trust_access_policy.mcp_portal_upstream.id, precedence = 1 },
   ]
 }
 
