@@ -30,19 +30,6 @@ resource "cloudflare_zero_trust_access_policy" "email" {
   ]
 }
 
-// Kept for one more apply: Terraform destroyed this policy before updating the
-// mcp-proxmox app that still used it, and the API refused (409, in use by app).
-// The app no longer refers to it; remove this resource in the next change.
-resource "cloudflare_zero_trust_access_policy" "mcp_proxmox" {
-  account_id = cloudflare_zone.web_apps_tech.account.id
-
-  name     = "mcp-proxmox"
-  decision = "non_identity"
-  include = [
-    { service_token = { token_id = "46ced6b4-446a-4228-bdd0-5265079ffab2" } },
-  ]
-}
-
 // //////////////////////////////
 // MCP upstream servers
 // //////////////////////////////
