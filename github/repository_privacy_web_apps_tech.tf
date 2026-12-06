@@ -16,14 +16,22 @@ resource "github_repository" "privacy_web_apps_tech" {
   has_issues = true
 }
 
-# The Pages site was created, but the follow-up call that sets the custom domain and
-# https_enforced failed because the certificate was not issued yet, so the resource is
-# tainted. Forget it without deleting the site (replacing it would start the certificate
-# over), and import it again once the certificate has been issued.
-removed {
-  from = github_repository_pages.privacy_web_apps_tech
+import {
+  id = "privacy.web-apps.tech"
+  to = github_repository_pages.privacy_web_apps_tech
+}
 
-  lifecycle {
-    destroy = false
+resource "github_repository_pages" "privacy_web_apps_tech" {
+  repository = github_repository.privacy_web_apps_tech.name
+
+  # plain HTML, no build step
+  build_type = "legacy"
+  cname      = "privacy.web-apps.tech"
+
+  source {
+    branch = "main"
+    path   = "/"
   }
+
+  https_enforced = true
 }
