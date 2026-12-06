@@ -11,11 +11,6 @@ resource "github_repository" "wherebook" {
   has_wiki     = true
 }
 
-import {
-  id = "wherebook"
-  to = github_repository.wherebook
-}
-
 # serves website/ at https://wherebook.web-apps.tech/ (deployed by the repository's pages.yml workflow)
 resource "github_repository_pages" "wherebook" {
   repository = github_repository.wherebook.name
