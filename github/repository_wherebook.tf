@@ -1,5 +1,7 @@
 resource "github_repository" "wherebook" {
-  name = "wherebook"
+  name         = "wherebook"
+  description  = "iOS app that records where you have been in the background and lets you look back by map and date"
+  homepage_url = "https://wherebook.web-apps.tech/"
 
   # GitHub Pages on the free plan needs a public repository
   visibility = "public"
@@ -19,6 +21,5 @@ resource "github_repository_pages" "wherebook" {
   build_type = "workflow"
   cname      = "wherebook.web-apps.tech"
 
-  # https_enforced is turned on in a follow-up once the certificate for the custom domain is issued
-  # (setting it before that fails with 404; see #170)
+  https_enforced = true
 }
