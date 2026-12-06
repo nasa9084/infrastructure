@@ -76,6 +76,15 @@ resource "cloudflare_dns_record" "cname_privacy" {
   ttl     = 120
 }
 
+resource "cloudflare_dns_record" "cname_wherebook" {
+  zone_id = cloudflare_zone.web_apps_tech.id
+
+  name    = "wherebook"
+  type    = "CNAME"
+  content = "nasa9084.github.io"
+  ttl     = 120
+}
+
 // //////////////////////////////
 // Tunnel records
 // //////////////////////////////
