@@ -19,7 +19,9 @@ resource "github_repository_pages" "wherebook" {
 
   # deployed by GitHub Actions (actions/deploy-pages)
   build_type = "workflow"
-  cname      = "wherebook.web-apps.tech"
+  # The custom domain has been dropped by GitHub twice (after creation and after enabling https_enforced);
+  # if the site shows "Site not found", a plan here shows the drift and an apply sets it back
+  cname = "wherebook.web-apps.tech"
 
   https_enforced = true
 }
