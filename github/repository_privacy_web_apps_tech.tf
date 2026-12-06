@@ -1,12 +1,10 @@
-import {
-  id = "privacy.web-apps.tech"
-  to = github_repository.privacy_web_apps_tech
-}
-
 resource "github_repository" "privacy_web_apps_tech" {
   name         = "privacy.web-apps.tech"
   description  = "Privacy policy for nasa9084's iOS apps (Kanaria, Wherebook)"
   homepage_url = "https://privacy.web-apps.tech/"
+
+  # GitHub Pages on the free plan needs a public repository
+  visibility = "public"
 
   # only allow squash merge
   allow_merge_commit = false
