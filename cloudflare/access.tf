@@ -148,6 +148,35 @@ resource "cloudflare_zero_trust_access_application" "hondana" {
   ]
 }
 
+// hondana's MCP endpoint is for a family member's own AI agent (Meta's
+// Muse), which runs in someone else's cloud and cannot sign in to Access.
+// The app checks a per-member bearer token on every request instead; this
+// more specific path takes precedence over the hondana application above.
+resource "cloudflare_zero_trust_access_policy" "hondana_mcp_bypass" {
+  account_id = cloudflare_zone.web_apps_tech.account.id
+
+  name     = "hondana-mcp-bypass"
+  decision = "bypass"
+  include = [
+    { everyone = {} },
+  ]
+}
+
+resource "cloudflare_zero_trust_access_application" "hondana_mcp" {
+  account_id = cloudflare_zone.web_apps_tech.account.id
+
+  name = "hondana-mcp"
+  type = "self_hosted"
+
+  destinations = [
+    { type = "public", uri = "hondana.web-apps.tech/mcp" },
+  ]
+
+  policies = [
+    { id = cloudflare_zero_trust_access_policy.hondana_mcp_bypass.id, precedence = 1 },
+  ]
+}
+
 // One-time PIN login method. Enabled by default when Zero Trust was set up;
 // the portal only allows Google (allowed_idps in mcp_portal.tf).
 resource "cloudflare_zero_trust_access_identity_provider" "onetimepin" {
