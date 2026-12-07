@@ -95,6 +95,15 @@ resource "cloudflare_zero_trust_tunnel_cloudflared_config" "k8s" {
         }
       },
       {
+        // hondana's MCP endpoint bypasses Access (access.tf), so its
+        // requests carry no Access token; the app checks a per-member
+        // bearer token instead. Exactly /mcp: every other path falls
+        // through to the rule below and still needs Access.
+        service  = "http://kkids-sync-web.kkids-sync.svc:8080"
+        hostname = "hondana.web-apps.tech"
+        path     = "^/mcp$"
+      },
+      {
         service  = "http://kkids-sync-web.kkids-sync.svc:8080"
         hostname = "hondana.web-apps.tech"
 
