@@ -27,8 +27,8 @@ resource "github_repository_pages" "kanaria" {
 
   # deployed by GitHub Actions (actions/deploy-pages)
   build_type = "workflow"
-  # GitHub has dropped the custom domain of the Wherebook site after creation and after enabling https_enforced;
-  # if the site shows "Site not found", a plan here shows the drift and an apply sets it back
+  # GitHub drops the custom domain when the Pages site is created (it did here on 2026-12-07, as for Wherebook);
+  # if the site shows "Site not found" or a certificate error, a plan here shows the drift and an apply sets it back
   cname = "kanaria.web-apps.tech"
 
   https_enforced = true
