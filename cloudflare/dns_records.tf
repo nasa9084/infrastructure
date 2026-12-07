@@ -85,6 +85,15 @@ resource "cloudflare_dns_record" "cname_wherebook" {
   ttl     = 120
 }
 
+resource "cloudflare_dns_record" "cname_kanaria" {
+  zone_id = cloudflare_zone.web_apps_tech.id
+
+  name    = "kanaria"
+  type    = "CNAME"
+  content = "nasa9084.github.io"
+  ttl     = 120
+}
+
 // //////////////////////////////
 // Tunnel records
 // //////////////////////////////
