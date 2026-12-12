@@ -95,6 +95,19 @@ resource "cloudflare_zero_trust_tunnel_cloudflared_config" "k8s" {
         }
       },
       {
+        // Wherebook location history (kubernetes/stacks/mcp-wherebook)
+        service  = "http://wherebook-mcp.mcp-wherebook.svc:8080"
+        hostname = "mcp-wherebook.web-apps.tech"
+
+        origin_request = {
+          access = {
+            required  = true
+            team_name = "nasa9084"
+            aud_tag   = [cloudflare_zero_trust_access_application.mcp_wherebook.aud]
+          }
+        }
+      },
+      {
         // hondana's MCP endpoint bypasses Access (access.tf), so its
         // requests carry no Access token; the app checks a per-member
         // bearer token instead. Exactly /mcp: every other path falls

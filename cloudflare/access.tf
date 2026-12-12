@@ -110,6 +110,25 @@ resource "cloudflare_zero_trust_access_application" "mcp_grocy" {
   ]
 }
 
+// Wherebook's location history (kubernetes/stacks/mcp-wherebook). Reached only
+// through the portal.
+resource "cloudflare_zero_trust_access_application" "mcp_wherebook" {
+  account_id = cloudflare_zone.web_apps_tech.account.id
+
+  name             = "mcp-wherebook"
+  type             = "self_hosted"
+  domain           = "mcp-wherebook.web-apps.tech"
+  session_duration = "24h"
+
+  destinations = [
+    { type = "public", uri = "mcp-wherebook.web-apps.tech" },
+  ]
+
+  policies = [
+    { id = cloudflare_zero_trust_access_policy.mcp_portal_upstream.id, precedence = 1 },
+  ]
+}
+
 // //////////////////////////////
 // ほんだな (kkids-sync)
 // //////////////////////////////
