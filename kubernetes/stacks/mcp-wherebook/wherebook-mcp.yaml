@@ -1,0 +1,81 @@
+# wherebook-mcp (nasa9084/wherebook, mcp/), an MCP server that reads Wherebook's monthly backups in
+# Google Drive and answers questions about the location history. Reached only through the Cloudflare
+# tunnel "k8s" (cloudflare/tunnel.tf) and the MCP portal.
+# The namespace and the Secret (wherebook-mcp: GDRIVE_FOLDER_ID, GDRIVE_SERVICE_ACCOUNT_JSON) are
+# created by hand; see ../../README.org. The service account only sees the Wherebook backup folder,
+# which is shared with it as Viewer.
+#
+# No authentication of its own: cloudflared forwards a request only when it carries a valid Access
+# JWT for the mcp-wherebook app (origin_request.access), and networkpolicy.yaml lets only that
+# cloudflared reach this pod.
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wherebook-mcp
+  namespace: mcp-wherebook
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: wherebook-mcp
+  template:
+    metadata:
+      labels:
+        app: wherebook-mcp
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: wherebook-mcp
+          image: ghcr.io/nasa9084/wherebook-mcp:0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: STORAGE
+              value: gdrive
+            - name: TIME_ZONE
+              value: Asia/Tokyo
+          envFrom:
+            - secretRef:
+                name: wherebook-mcp
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 30
+          resources:
+            requests:
+              cpu: 10m
+              memory: 64Mi
+            limits:
+              memory: 384Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: wherebook-mcp
+  namespace: mcp-wherebook
+spec:
+  selector:
+    app: wherebook-mcp
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http

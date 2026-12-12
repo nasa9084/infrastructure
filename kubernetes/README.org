@@ -64,6 +64,16 @@ read -rsp 'Grocy API key: ' K; echo
 sudo k0s kubectl -n mcp-grocy create secret generic grocy-mcp --from-literal=GROCY_API_KEY="$K"
 unset K
 
+# wherebook-mcp: the Wherebook backup folder in Google Drive, read by a service account that the
+# folder is shared with (Viewer). GDRIVE_FOLDER_ID is the last part of the folder's URL
+sudo k0s kubectl create namespace mcp-wherebook
+read -rp 'Wherebook backup folder ID: ' F
+sudo k0s kubectl -n mcp-wherebook create secret generic wherebook-mcp \
+  --from-literal=GDRIVE_FOLDER_ID="$F" \
+  --from-file=GDRIVE_SERVICE_ACCOUNT_JSON=./wherebook-mcp-service-account.json
+unset F
+shred -u ./wherebook-mcp-service-account.json
+
 sudo k0s kubectl create namespace mcp-proxmox
 sudo k0s kubectl create namespace mcp-line-bot
 
