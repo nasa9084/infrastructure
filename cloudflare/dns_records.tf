@@ -150,6 +150,16 @@ resource "cloudflare_dns_record" "mcp_grocy" {
   proxied = true
 }
 
+resource "cloudflare_dns_record" "mcp_wherebook" {
+  zone_id = cloudflare_zone.web_apps_tech.id
+
+  name    = "mcp-wherebook"
+  type    = "CNAME"
+  content = "${cloudflare_zero_trust_tunnel_cloudflared.k8s.id}.cfargotunnel.com"
+  ttl     = 1
+  proxied = true
+}
+
 resource "cloudflare_dns_record" "hondana" {
   zone_id = cloudflare_zone.web_apps_tech.id
 
