@@ -23,6 +23,10 @@ locals {
       name     = "Grocy"
       hostname = "https://mcp-grocy.web-apps.tech/mcp"
     }
+    wherebook = {
+      name     = "Wherebook"
+      hostname = "https://mcp-wherebook.web-apps.tech/mcp"
+    }
   }
 
   // Claude's OAuth callback; claude.com may replace claude.ai in the future.
@@ -54,6 +58,7 @@ resource "cloudflare_zero_trust_access_ai_controls_mcp_server" "this" {
     cloudflare_zero_trust_access_application.mcp_proxmox,
     cloudflare_zero_trust_access_application.mcp_line_bot,
     cloudflare_zero_trust_access_application.mcp_grocy,
+    cloudflare_zero_trust_access_application.mcp_wherebook,
     cloudflare_zero_trust_tunnel_cloudflared_config.k8s,
   ]
 }
