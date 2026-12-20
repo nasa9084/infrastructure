@@ -6,6 +6,10 @@ resource "github_repository" "wherebook" {
   # GitHub Pages on the free plan needs a public repository
   visibility = "public"
 
+  # only allow squash merge
+  allow_merge_commit = false
+  allow_rebase_merge = false
+
   archive_on_destroy = true
 
   has_issues   = true

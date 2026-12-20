@@ -11,10 +11,12 @@ resource "github_repository" "kanaria" {
   # GitHub Pages and the standard GitHub Actions runners are free for public repositories
   visibility = "public"
 
-  # merged locally with `git merge --no-ff`
-  allow_merge_commit = true
+  # only allow squash merge
+  allow_merge_commit = false
+  allow_rebase_merge = false
 
-  archive_on_destroy = true
+  archive_on_destroy     = true
+  delete_branch_on_merge = true
 
   has_issues   = true
   has_projects = true
@@ -31,5 +33,6 @@ resource "github_repository_pages" "kanaria" {
   # if the site shows "Site not found" or a certificate error, a plan here shows the drift and an apply sets it back
   cname = "kanaria.web-apps.tech"
 
-  https_enforced = true
+  # left off to match the setting on GitHub
+  https_enforced = false
 }
