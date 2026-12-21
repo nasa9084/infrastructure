@@ -99,6 +99,15 @@ moved {
   to   = cloudflare_dns_record.cname_typepush
 }
 
+resource "cloudflare_dns_record" "cname_datepeek" {
+  zone_id = cloudflare_zone.web_apps_tech.id
+
+  name    = "datepeek"
+  type    = "CNAME"
+  content = "nasa9084.github.io"
+  ttl     = 120
+}
+
 resource "cloudflare_dns_record" "cname_typepush" {
   zone_id = cloudflare_zone.web_apps_tech.id
 
