@@ -94,10 +94,15 @@ resource "cloudflare_dns_record" "cname_kanaria" {
   ttl     = 120
 }
 
-resource "cloudflare_dns_record" "cname_letterpush" {
+moved {
+  from = cloudflare_dns_record.cname_letterpush
+  to   = cloudflare_dns_record.cname_typepush
+}
+
+resource "cloudflare_dns_record" "cname_typepush" {
   zone_id = cloudflare_zone.web_apps_tech.id
 
-  name    = "letterpush"
+  name    = "typepush"
   type    = "CNAME"
   content = "nasa9084.github.io"
   ttl     = 120
