@@ -8,9 +8,8 @@ resource "github_repository" "vitalwire" {
   name        = "vitalwire"
   description = "iOS app that sends Apple Health data to your own OpenTelemetry (OTLP) endpoint"
 
-  # Paid app, so the source stays private. GitHub Actions minutes on private repositories count
-  # against the plan's quota (macOS runners at a higher rate), so the app builds on Xcode Cloud instead
-  visibility = "private"
+  # public by choice, though the app is paid; it builds on Xcode Cloud like Gaudget
+  visibility = "public"
 
   # only allow squash merge
   allow_merge_commit = false
