@@ -17,20 +17,6 @@ terraform {
   }
 }
 
-variable "github_app_id" {
-  type = string
-}
-
-variable "github_app_installation_id" {
-  type = string
-}
-
-variable "github_app_pem_file" {
-  type = string
-}
-
 provider "github" {
   owner = "nasa9084"
-
-  app_auth {}
 }
