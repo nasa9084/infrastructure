@@ -1,3 +1,9 @@
+# created by hand on 2026-12-21, so take it over instead of creating it
+import {
+  id = "vitalwire"
+  to = github_repository.vitalwire
+}
+
 resource "github_repository" "vitalwire" {
   name        = "vitalwire"
   description = "iOS app that sends Apple Health data to your own OpenTelemetry (OTLP) endpoint"
