@@ -94,6 +94,15 @@ resource "cloudflare_dns_record" "cname_kanaria" {
   ttl     = 120
 }
 
+resource "cloudflare_dns_record" "cname_letterpush" {
+  zone_id = cloudflare_zone.web_apps_tech.id
+
+  name    = "letterpush"
+  type    = "CNAME"
+  content = "nasa9084.github.io"
+  ttl     = 120
+}
+
 resource "cloudflare_dns_record" "cname_gaudget" {
   zone_id = cloudflare_zone.web_apps_tech.id
 
